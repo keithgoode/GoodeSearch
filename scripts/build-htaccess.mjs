@@ -56,6 +56,9 @@ if (exact.length > 0 || patterns.length > 0) {
 htaccess.push('# Keep legacy /sitemap.xml pointing to Astro sitemap-index.xml');
 htaccess.push(`RewriteRule ^sitemap\\.xml$ ${origin}/sitemap-index.xml [R=301,L]`, '');
 
+htaccess.push('# Allow AutoSSL HTTP validation without redirects');
+htaccess.push('RewriteRule ^\\.well-known/ - [L]', '');
+
 htaccess.push('# Force HTTPS and canonical host (strip www in production)');
 if (!isStaging) {
   htaccess.push(
