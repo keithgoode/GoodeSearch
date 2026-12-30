@@ -9,6 +9,7 @@ dist/
 public/.htaccess
 public/robots.txt
 public/admin/
+tina/__generated__/
 
 # Environment
 .env
