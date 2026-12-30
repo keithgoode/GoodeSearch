@@ -1,0 +1,161 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container-wide footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="GoodeSearch home">
+          <img
+            src="/images/goodesearch-logo.png"
+            alt="GoodeSearch"
+            width="54"
+            height="24"
+            class="footer-logo logo-invert"
+          />
+        </a>
+        <p class="footer-tagline">Independent executive advisory</p>
+        <a href="mailto:keith@goodesearch.com" class="footer-email">keith@goodesearch.com</a>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Navigate</h3>
+        <ul class="footer-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/advisory">Advisory</a></li>
+          <li><a href="/insights">Insights</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Services</h3>
+        <ul class="footer-list">
+          <li><a href="/advisory#executive-advisory-retainer">Executive Advisory Retainer</a></li>
+          <li><a href="/advisory#ai-search-visibility-audit">AI &amp; Search Visibility Audit</a></li>
+          <li><a href="/advisory#agency-oversight-strategic-reset">Agency Oversight &amp; Strategic Reset</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">Legal</h3>
+        <ul class="footer-list">
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+          <li><a href="/cookie-policy">Cookie Policy</a></li>
+          <li>
+            <button type="button" class="footer-link-btn" data-manage-cookies-trigger>
+              Manage Cookies
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {year} GoodeSearch. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-manage-cookies-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('gs:open-consent', { detail: { expand: true } }));
+    });
+  });
+</script>
+
+<style>
+  .site-footer {
+    border-top: 1px solid hsl(var(--border));
+    background-color: hsl(var(--background));
+  }
+
+  .footer-inner {
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .footer-logo {
+    height: 1.5rem;
+    width: auto;
+  }
+
+  .footer-tagline,
+  .footer-email {
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .footer-email:hover {
+    color: hsl(var(--foreground));
+  }
+
+  .footer-heading {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+    margin-bottom: 1rem;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    font-size: 0.875rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .footer-list a:hover,
+  .footer-link-btn:hover {
+    color: hsl(var(--foreground));
+  }
+
+  .footer-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid hsl(var(--border));
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+  }
+</style>

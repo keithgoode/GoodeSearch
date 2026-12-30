@@ -1,0 +1,377 @@
+---
+import Base from '../layouts/Base.astro';
+import contact from '../../content/pages/contact.json';
+
+// Defaults to the GoodeSearch Formspree endpoint; can be overridden via PUBLIC_FORMSPREE_ENDPOINT
+const formEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || 'https://formspree.io/f/mbgybojd';
+---
+<Base
+  title={contact.title}
+  description={contact.description}
+  ogImage={contact.ogImage}
+>
+  <section class="page-intro">
+    <div class="container-narrow">
+      <h1 class="heading-page">{contact.heading}</h1>
+      <p class="intro-copy">{contact.intro}</p>
+    </div>
+  </section>
+
+  <section class="contact-section section-divider">
+    <div class="container-narrow contact-grid">
+      <!-- Left Column: Schedule + Direct Email -->
+      <div class="contact-info">
+        <div class="info-block">
+          <h2 class="heading-sub">{contact.scheduleHeading}</h2>
+          <p class="info-text">{contact.scheduleBody}</p>
+          <div class="info-action">
+            <button type="button" class="btn btn-primary" data-calendly-trigger>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v4"></path>
+                <path d="M16 2v4"></path>
+                <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+                <path d="M3 10h18"></path>
+              </svg>
+              <span>{contact.scheduleCtaLabel}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h2 class="heading-sub">{contact.directHeading}</h2>
+          <p class="info-text">
+            <a href={`mailto:${contact.directEmail}`} class="direct-email">{contact.directEmail}</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Formspree Contact Form -->
+      <div class="contact-form-wrap">
+        <h2 class="heading-sub">{contact.formHeading}</h2>
+        <p class="privacy-note">{contact.formPrivacyNote}</p>
+
+        <form
+          class="contact-form"
+          action={formEndpoint}
+          method="POST"
+          novalidate
+          data-contact-form
+        >
+          <!-- Honeypot field -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="gotcha">Leave this field empty</label>
+            <input id="gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="_subject" value="New inquiry from goodesearch.com" data-subject-input />
+
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+          </div>
+
+          <div class="field">
+            <label for="company">Company / Organization</label>
+            <input id="company" name="company" type="text" autocomplete="organization" maxlength="120" />
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required maxlength="2000"></textarea>
+          </div>
+
+          <div class="consent-row">
+            <input id="consent" name="consent" type="checkbox" required data-consent-checkbox />
+            <label for="consent" class="consent-label">
+              I agree to GoodeSearch's <a href="/privacy">Privacy Policy</a> and consent to being contacted regarding my inquiry. You may request deletion of your data at any time by emailing <a href="mailto:contact@goodesearch.com">contact@goodesearch.com</a>.
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn" disabled data-submit-btn>
+            Send Message
+          </button>
+
+          <p class="form-status" data-form-status role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const subjectInput = document.querySelector<HTMLInputElement>('[data-subject-input]');
+  const consentBox = document.querySelector<HTMLInputElement>('[data-consent-checkbox]');
+  const submitBtn = document.querySelector<HTMLButtonElement>('[data-submit-btn]');
+  const statusEl = document.querySelector<HTMLElement>('[data-form-status]');
+
+  let renderedAt = Date.now();
+
+  function syncSubmitState() {
+    if (!submitBtn || !consentBox) return;
+    submitBtn.disabled = !consentBox.checked;
+  }
+
+  consentBox?.addEventListener('change', syncSubmitState);
+  syncSubmitState();
+
+  function setStatus(msg: string, kind: 'success' | 'error') {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.dataset.kind = kind;
+    statusEl.hidden = false;
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form) return;
+
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    const gotcha = String(data.get('_gotcha') ?? '').trim();
+
+    if (gotcha) {
+      form.reset();
+      syncSubmitState();
+      setStatus('Thank you. Your message has been sent.', 'success');
+      return;
+    }
+
+    if (Date.now() - renderedAt < 3000) {
+      setStatus('Please take a moment to review your message before submitting.', 'error');
+      return;
+    }
+
+    if (!name) {
+      setStatus('Please enter your full name.', 'error');
+      form.querySelector<HTMLInputElement>('#name')?.focus();
+      return;
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus('Please enter a valid email address.', 'error');
+      form.querySelector<HTMLInputElement>('#email')?.focus();
+      return;
+    }
+
+    if (!message) {
+      setStatus('Please enter a message.', 'error');
+      form.querySelector<HTMLTextAreaElement>('#message')?.focus();
+      return;
+    }
+
+    if (!consentBox?.checked) {
+      setStatus('Please agree to the Privacy Policy before sending your message.', 'error');
+      consentBox?.focus();
+      return;
+    }
+
+    if (subjectInput) {
+      const prefix = location.hostname.startsWith('staging.') ? '[Staging] ' : '';
+      subjectInput.value = `${prefix}New GoodeSearch inquiry from ${name}`;
+      data.set('_subject', subjectInput.value);
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    if (statusEl) statusEl.hidden = true;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      const payload = await res.json().catch(() => null);
+      if (res.ok) {
+        form.reset();
+        renderedAt = Date.now();
+        syncSubmitState();
+        setStatus('Thank you. Your message has been sent.', 'success');
+      } else {
+        const errMsg = Array.isArray(payload?.errors)
+          ? payload.errors.map((e: { message?: string }) => e.message).filter(Boolean).join(' ')
+          : null;
+        setStatus(
+          errMsg || 'Unable to send your message right now. Please email contact@goodesearch.com directly.',
+          'error'
+        );
+      }
+    } catch {
+      setStatus('Unable to reach the form service right now. Please email contact@goodesearch.com directly.', 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.textContent = 'Send Message';
+        syncSubmitState();
+      }
+    }
+  });
+</script>
+
+<style>
+  .page-intro {
+    padding-top: 4rem;
+    padding-bottom: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .page-intro {
+      padding-top: 6rem;
+      padding-bottom: 3.5rem;
+    }
+  }
+
+  .intro-copy {
+    margin-top: 1.25rem;
+    max-width: 42rem;
+    font-size: 1.125rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .contact-section {
+    padding-block: 3rem 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .contact-section {
+      padding-block: 4rem 6rem;
+    }
+  }
+
+  .contact-grid {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+  }
+
+  .info-text {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .info-action {
+    margin-top: 1.25rem;
+  }
+
+  .direct-email {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .privacy-note {
+    margin-top: 0.375rem;
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .contact-form {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .field label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid hsl(var(--input));
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-size: 0.9375rem;
+  }
+
+  .field textarea {
+    min-height: 6.5rem;
+    resize: vertical;
+  }
+
+  .consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+
+  .consent-row input[type='checkbox'] {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+
+  .consent-label {
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .consent-label a {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .form-status {
+    padding: 0.75rem 1rem;
+    border-left: 2px solid hsl(var(--primary));
+    background-color: hsl(var(--muted) / 0.5);
+    font-size: 0.875rem;
+    color: hsl(var(--foreground));
+  }
+
+  .form-status[data-kind='error'] {
+    border-left-color: hsl(var(--destructive));
+  }
+</style>

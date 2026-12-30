@@ -1,0 +1,35 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const entry = await getEntry('legal', 'cookie-policy');
+if (!entry) throw new Error('Missing legal page: cookie-policy');
+const { Content } = await render(entry);
+---
+<Base
+  title={entry.data.seoTitle ?? `${entry.data.title} | GoodeSearch`}
+  description={entry.data.description}
+  ogImage={entry.data.ogImage}
+>
+  <section class="legal-page">
+    <div class="container-legal">
+      <h1 class="heading-page">{entry.data.title}</h1>
+      <div class="legal-prose">
+        <p><strong>Effective Date:</strong> {entry.data.effectiveDate}</p>
+        <Content />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-page {
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .legal-page {
+      padding-block: 7rem;
+    }
+  }
+</style>

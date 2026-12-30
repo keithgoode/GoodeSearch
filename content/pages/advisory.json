@@ -1,0 +1,49 @@
+{
+  "title": "Search & AI Visibility Advisory Services | GoodeSearch",
+  "description": "Strategic counsel for executives making critical decisions about search infrastructure, AI discoverability, and digital investment.",
+  "ogImage": "/images/goodesearch-og-home.png",
+  "heading": "Advisory Services",
+  "intro": "Independent strategic counsel for executive teams making high-impact decisions about search architecture, AI discoverability, and capital allocation.",
+  "services": [
+    {
+      "id": "executive-advisory-retainer",
+      "title": "Executive Advisory Retainer",
+      "paragraphs": [
+        "An ongoing strategic partnership providing leadership teams with independent oversight on search and AI visibility decisions.",
+        "This engagement ensures a seasoned advisor is present when evaluating vendors, allocating capital, and setting digital direction."
+      ],
+      "listIntro": "Retainers typically include:",
+      "bullets": [
+        "Monthly executive strategy reviews",
+        "On-demand advisory access",
+        "Executive briefings on developments in AI-driven discovery"
+      ]
+    },
+    {
+      "id": "ai-search-visibility-audit",
+      "title": "AI & Search Visibility Audit",
+      "paragraphs": [
+        "A focused, time-bound assessment of your organization's search architecture, content infrastructure, and AI discoverability exposure.",
+        "Deliverables include a concise executive summary, prioritized recommendations, and a clear risk assessment."
+      ],
+      "callout": "This is not a 200-page technical document. It is strategic clarity before capital is committed."
+    },
+    {
+      "id": "agency-oversight-strategic-reset",
+      "title": "Agency Oversight & Strategic Reset",
+      "paragraphs": [
+        "An independent evaluation of existing agency relationships, spend allocation, and strategic alignment.",
+        "Designed for organizations that suspect their current approach is underperforming relative to investment.",
+        "The outcome is an objective assessment with actionable direction — whether that means restructuring relationships, consolidating vendors, or reallocating budget."
+      ]
+    }
+  ],
+  "cta": {
+    "heading": "Start With a Conversation",
+    "paragraphs": [
+      "Every engagement begins with a confidential strategic review.",
+      "No obligation. No sales process. Just clarity."
+    ],
+    "ctaLabel": "Schedule a Strategic Review"
+  }
+}

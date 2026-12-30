@@ -1,0 +1,147 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import insightsPage from '../../../content/pages/insights.json';
+
+const posts = (await getCollection('insights', (entry) => !entry.data.draft)).sort(
+  (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
+);
+
+function formatDate(d: Date) {
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+---
+<Base
+  title={insightsPage.title}
+  description={insightsPage.description}
+  ogImage={insightsPage.ogImage}
+>
+  <section class="page-intro">
+    <div class="container-narrow">
+      <h1 class="heading-page">{insightsPage.heading}</h1>
+      <p class="intro-copy">{insightsPage.intro}</p>
+    </div>
+  </section>
+
+  <section class="feed-section section-divider">
+    <div class="container-narrow">
+      <div class="feed-list">
+        {posts.map((post) => {
+          const isoDate = post.data.publishedDate.toISOString().slice(0, 10);
+          return (
+            <article class="feed-item">
+              <div class="feed-meta">
+                <time datetime={isoDate}>{formatDate(post.data.publishedDate)}</time>
+                <span aria-hidden="true">&middot;</span>
+                <span>{post.data.readingTime}</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>{post.data.category}</span>
+              </div>
+              <h2 class="feed-title">
+                <a href={`/insights/${post.id}`}>{post.data.title}</a>
+              </h2>
+              <p class="feed-excerpt">{post.data.excerpt}</p>
+              <a href={`/insights/${post.id}`} class="feed-read">
+                Read article &rarr;
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-intro {
+    padding-top: 4rem;
+    padding-bottom: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .page-intro {
+      padding-top: 6rem;
+      padding-bottom: 3.5rem;
+    }
+  }
+
+  .intro-copy {
+    margin-top: 1.25rem;
+    max-width: 42rem;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .feed-section {
+    padding-block: 3rem 5rem;
+  }
+
+  @media (min-width: 768px) {
+    .feed-section {
+      padding-block: 4rem 6rem;
+    }
+  }
+
+  .feed-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .feed-item {
+    padding-block: 2rem;
+    border-top: 1px solid hsl(var(--border));
+  }
+
+  .feed-item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .feed-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .feed-title {
+    margin-top: 0.625rem;
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .feed-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .feed-excerpt {
+    margin-top: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.65;
+  }
+
+  .feed-read {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+
+  .feed-read:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

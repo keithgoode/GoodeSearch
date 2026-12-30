@@ -1,0 +1,66 @@
+{
+  "title": "Executive Search & AI Visibility Advisor | GoodeSearch",
+  "description": "Independent advisory for executive teams navigating search architecture, AI discoverability, and digital investment strategy.",
+  "ogImage": "/images/goodesearch-og-home.png",
+  "ogImageAlt": "GoodeSearch — Independent Executive Advisory",
+  "hero": {
+    "headline": "Protect Your Company From Costly Search & AI Visibility Mistakes",
+    "subtitle": "Independent advisory for executive teams navigating search architecture, AI discoverability, and capital allocation decisions.",
+    "ctaLabel": "Schedule a Strategic Review"
+  },
+  "whySection": {
+    "heading": "Why Smart Companies Still Get Search Wrong",
+    "bullets": [
+      "Search and AI visibility are treated as marketing tactics — not enterprise infrastructure.",
+      "Agencies optimize for rankings. Executives need durable strategic outcomes.",
+      "AI-driven discovery is reshaping how buyers evaluate companies — most organizations are structurally unprepared.",
+      "Without independent oversight, leadership overinvests in noise and underinvests in architecture."
+    ],
+    "closing": "Search is infrastructure. It deserves executive clarity."
+  },
+  "advisorSection": {
+    "heading": "The Advisor",
+    "portraitAlt": "Keith Goode",
+    "paragraphs": [
+      "Keith Goode brings over two decades of enterprise experience aligning search architecture, digital product strategy, and executive decision-making.",
+      "He has advised Fortune 500 organizations and high-growth firms on complex technical ecosystems — translating risk, investment, and visibility strategy into clear direction for leadership teams.",
+      "Experience includes enterprise environments such as Dell, IBM, and Cox Automotive."
+    ],
+    "callout": "He does not replace your marketing team. He provides independent strategic oversight before capital is committed."
+  },
+  "engageSection": {
+    "heading": "How I Engage",
+    "services": [
+      {
+        "title": "Executive Advisory Retainer",
+        "description": "Ongoing strategic counsel for founders and executive teams navigating search, AI visibility, and vendor decisions.",
+        "anchor": "executive-advisory-retainer"
+      },
+      {
+        "title": "AI & Search Visibility Audit",
+        "description": "Independent assessment of your organization's search architecture and AI discoverability exposure.",
+        "anchor": "ai-search-visibility-audit"
+      },
+      {
+        "title": "Agency Oversight & Strategic Reset",
+        "description": "Objective evaluation of agency performance, spend allocation, and strategic alignment.",
+        "anchor": "agency-oversight-strategic-reset"
+      }
+    ]
+  },
+  "audienceSection": {
+    "heading": "Who This Is For",
+    "bullets": [
+      "Executive teams evaluating or restructuring search and AI visibility investments.",
+      "Organizations allocating significant budget without clear architectural accountability.",
+      "Companies preparing for the shift from traditional search to AI-driven discovery.",
+      "Leadership seeking independent, vendor-neutral strategic counsel."
+    ],
+    "disclaimer": "This is not a tactical SEO service. If you need keyword research, link building, or content production, I'm happy to recommend trusted specialists."
+  },
+  "ctaSection": {
+    "heading": "Ready to Make Better Decisions?",
+    "body": "Schedule a confidential strategic review to discuss your organization's visibility posture and investment direction.",
+    "ctaLabel": "Schedule a Strategic Review"
+  }
+}

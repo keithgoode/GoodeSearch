@@ -1,0 +1,130 @@
+---
+import { CALENDLY_URL } from '../data/schema';
+---
+<div
+  class="calendly-backdrop"
+  data-calendly-modal
+  role="dialog"
+  aria-modal="true"
+  aria-label="Schedule a Strategic Review"
+  hidden
+>
+  <div class="calendly-dialog">
+    <div class="calendly-header">
+      <span class="calendly-title">Schedule a Strategic Review</span>
+      <button type="button" class="btn-icon" aria-label="Close scheduling dialog" data-calendly-close>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="calendly-body">
+      <iframe
+        title="Schedule a Strategic Review with Keith Goode"
+        class="calendly-iframe"
+        data-calendly-iframe
+        data-src={`${CALENDLY_URL}?embed_domain=goodesearch.com&embed_type=PopupText`}
+      ></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.querySelector<HTMLElement>('[data-calendly-modal]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-calendly-close]');
+  const iframe = document.querySelector<HTMLIFrameElement>('[data-calendly-iframe]');
+  let lastTrigger: HTMLElement | null = null;
+
+  function openModal(trigger?: HTMLElement | null) {
+    if (!modal) return;
+    lastTrigger = trigger ?? null;
+    if (iframe && !iframe.src && iframe.dataset.src) {
+      iframe.src = iframe.dataset.src;
+    }
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    lastTrigger?.focus();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-calendly-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => openModal(btn));
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) {
+      closeModal();
+    }
+  });
+</script>
+
+<style>
+  .calendly-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(2px);
+  }
+
+  .calendly-backdrop[hidden] {
+    display: none;
+  }
+
+  .calendly-dialog {
+    width: 100%;
+    max-width: 920px;
+    height: min(85vh, 720px);
+    display: flex;
+    flex-direction: column;
+    background-color: hsl(var(--background));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  }
+
+  .calendly-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem 0.75rem 1.25rem;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+
+  .calendly-title {
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: hsl(var(--foreground));
+  }
+
+  .calendly-body {
+    flex: 1 1 auto;
+    background-color: #ffffff;
+  }
+
+  .calendly-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>

@@ -1,0 +1,19 @@
+{
+  "title": "About Keith Goode | Executive Search & AI Advisor",
+  "description": "Keith Goode advises leadership teams on search architecture, AI discoverability, and strategic digital investment decisions.",
+  "ogImage": "/images/goodesearch-og-home.png",
+  "heading": "About",
+  "portraitAlt": "Keith Goode",
+  "leadParagraph": "Keith Goode advises executive teams on search architecture, AI discoverability, and the capital allocation decisions that connect the two. His work centers on translating complex technical systems into strategic clarity — helping leadership avoid costly missteps and invest with confidence.",
+  "paragraphs": [
+    "With more than two decades of enterprise experience, his background spans product strategy, search infrastructure, and digital risk mitigation. He has worked at the intersection of technology and business outcomes — where architecture, investment, and visibility decisions carry lasting impact.",
+    "The advisory model is intentionally independent: no agency retainers, no vendor affiliations, no implementation incentives. The objective is straightforward — provide counsel that serves the organization's long-term interests, not a service contract."
+  ],
+  "experienceLabel": "Experience includes:",
+  "experienceText": "enterprise environments such as Dell, IBM, and Cox Automotive, along with high-growth organizations navigating scale.",
+  "cta": {
+    "heading": "Let's Talk Strategy",
+    "body": "Schedule a confidential conversation about your organization's search and AI visibility posture.",
+    "ctaLabel": "Schedule a Strategic Review"
+  }
+}

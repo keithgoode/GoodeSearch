@@ -1,0 +1,125 @@
+---
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/700.css';
+import '@fontsource/ibm-plex-sans/300.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CalendlyModal from '../components/CalendlyModal.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { buildBaseGraph } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  extraSchemas?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogType = 'website',
+  ogImage,
+  ogImageAlt = 'GoodeSearch — Independent Executive Advisory',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  extraSchemas = [],
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.href ?? 'https://goodesearch.com').replace(/\/$/, '');
+const rawPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+const cleanPath = rawPath === '/' || rawPath === '/index' ? '/' : rawPath.replace(/\/$/, '');
+const canonical = `${siteOrigin}${cleanPath}`;
+
+const resolvedImage = ogImage && ogImage.trim() !== '' ? ogImage.trim() : '/images/goodesearch-og-home.png';
+const resolvedOgImage = resolvedImage.startsWith('http')
+  ? resolvedImage
+  : `${siteOrigin}${resolvedImage.startsWith('/') ? resolvedImage : `/${resolvedImage}`}`;
+
+const socialTitle = ogTitle && ogTitle.trim() !== '' ? ogTitle.trim() : title;
+const socialDescription = ogDescription && ogDescription.trim() !== '' ? ogDescription.trim() : description;
+
+const isStaging = import.meta.env.PUBLIC_STAGING === 'true';
+const isProductionSite = import.meta.env.PROD && !isStaging;
+const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID || '';
+
+const baseGraph = buildBaseGraph(siteOrigin);
+---
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="google-site-verification" content="iTIgnnzaNzHUziCMxnY2fWRTdIFo31FB-gx-AtL_t8Q" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gs-theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.classList.remove('light', 'dark');
+          document.documentElement.classList.add(theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    {(noindex || isStaging) && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="GoodeSearch" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={socialTitle} />
+    <meta property="og:description" content={socialDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={socialTitle} />
+    <meta name="twitter:description" content={socialDescription} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(baseGraph)} />
+    {extraSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header currentPath={cleanPath} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CalendlyModal />
+    <ConsentBanner gaMeasurementId={gaMeasurementId} enableGa={isProductionSite} />
+  </body>
+</html>
