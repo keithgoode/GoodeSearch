@@ -181,21 +181,12 @@ const aiCrawlers = [
 ];
 
 const blockedCrawlers = [
-  'AhrefsBot',
-  'SemrushBot',
-  'DotBot',
-  'MJ12bot',
   'BLEXBot',
   'PetalBot',
   'DataForSeoBot',
-  'Rogerbot',
-  'Screaming Frog SEO Spider',
   'Seekport',
   'SEOkicks',
-  'Sistrix',
-  'serpstatbot',
   'Zoominfobot',
-  'CCBot',
 ];
 
 const robotsTxt = isStaging
