@@ -76,6 +76,9 @@ if (!isStaging) {
 
 htaccess.push(
   '',
+  '# Redirect /admin (no trailing slash) to /admin/ since DirectorySlash is Off',
+  'RewriteRule ^admin$ /admin/ [R=301,L]',
+  '',
   '# Extensionless clean URLs (match Astro build.format = "file")',
   '# Check .html file BEFORE directory check so /insights resolves to insights.html',
   'RewriteCond %{REQUEST_URI} !^/admin(/|$)',
